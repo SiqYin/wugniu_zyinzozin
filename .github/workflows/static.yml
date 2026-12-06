@@ -1,12 +1,15 @@
 # Deploy the standalone HTML page and its JSON data to GitHub Pages.
+#
+# 2026-12-06：字音站改用 gh-pages 分支（legacy）部署。
+#   GitHub Actions 的 deploy-pages 通道当日连续 5 次 10 分钟超时（deployment
+#   停在 in_progress、Pages 后端无响应），而 legacy 分支构建 20 秒即完成。
+#   現行發佈方式：python make_site.py --push（生成 _site → 強推 gh-pages）→
+#   POST /repos/SiqYin/wugniu_zyinzozin/pages/builds 觸發構建。
+#   本 workflow 只保留 workflow_dispatch，供日後切回 Actions 部署時手動使用。
 name: Deploy static site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  # 手動備用；push 觸發已移除，避免每次推送都跑一條會超時的部署
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages

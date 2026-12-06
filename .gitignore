@@ -14,3 +14,7 @@ __site/
 
 data/siqyin_dict
 changes.md
+
+# Pages 靜態產物（make_site.py 生成，部署走 gh-pages 分支）
+_site/
+_ghp_tmp/
