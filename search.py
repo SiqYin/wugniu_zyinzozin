@@ -245,12 +245,29 @@ class SearchService:
         return self.variants.get(source_character, [])
 
     def _dictionary_term_matches(self, term: str, query: str) -> bool:
-        if len(term) != len(query):
+        """查詢的每個字都要在詞條名裡（不限順序、多重集包含；簡繁按 S2T 對應）。"""
+        if not query or len(query) > len(term):
             return False
+        term_characters = list(term)
+        match_of_term = [-1] * len(term_characters)
+
+        def accepts(source: str, target: str) -> bool:
+            return source == target or target in self._traditional_targets(source)
+
+        def augment(query_index: int, seen: list[bool]) -> bool:
+            source = query[query_index]
+            for ti, target in enumerate(term_characters):
+                if seen[ti] or not accepts(source, target):
+                    continue
+                seen[ti] = True
+                if match_of_term[ti] == -1 or augment(match_of_term[ti], seen):
+                    match_of_term[ti] = query_index
+                    return True
+            return False
+
         return all(
-            source == target
-            or target in self._traditional_targets(source)
-            for source, target in zip(query, term)
+            augment(qi, [False] * len(term_characters))
+            for qi in range(len(query))
         )
 
     def _search_dictionary(self, query: str) -> list[dict[str, object]]:

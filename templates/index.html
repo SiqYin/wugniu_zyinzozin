@@ -823,12 +823,28 @@ function cihuiCharMatches(pattern, text) {
   return targets.indexOf(text) !== -1;
 }
 
+/* 詞條名匹配：查詢的每個字都要在詞條名裡（不限順序、多重集包含；簡繁按 S2T 對應）。
+   例：查「戇」→ 命中「戇」「戇大」等含「戇」的詞條；查「戇大」→ 命中「戇大」「戇大胚」等同時含「戇」「大」的詞條，
+   但不命中只有「戇」沒有「大」的詞條。 */
 function cihuiTermMatches(term, query) {
   const termCharacters = Array.from(term);
   const queryCharacters = Array.from(query);
-  if (termCharacters.length !== queryCharacters.length) return false;
-  for (let index = 0; index < queryCharacters.length; index++) {
-    if (!cihuiCharMatches(queryCharacters[index], termCharacters[index])) return false;
+  if (queryCharacters.length === 0 || queryCharacters.length > termCharacters.length) return false;
+  const matchOfTerm = new Array(termCharacters.length).fill(-1);
+  function augment(queryIndex, seen) {
+    const source = queryCharacters[queryIndex];
+    for (let ti = 0; ti < termCharacters.length; ti++) {
+      if (seen[ti] || !cihuiCharMatches(source, termCharacters[ti])) continue;
+      seen[ti] = true;
+      if (matchOfTerm[ti] === -1 || augment(matchOfTerm[ti], seen)) {
+        matchOfTerm[ti] = queryIndex;
+        return true;
+      }
+    }
+    return false;
+  }
+  for (let qi = 0; qi < queryCharacters.length; qi++) {
+    if (!augment(qi, new Array(termCharacters.length).fill(false))) return false;
   }
   return true;
 }
