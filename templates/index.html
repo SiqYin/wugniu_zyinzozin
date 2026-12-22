@@ -780,6 +780,50 @@ footer a:hover{text-decoration:underline;}
 .phon-panel .example{margin:10px 0;padding:12px 16px;border-radius:16px;background:var(--md-surface-container-low);border-left:4px solid var(--md-primary);font-style:italic;}
 .phon-panel a{color:var(--md-primary);}
 
+/* ───── 音系表格（與韻圖、轉換器同一份） ───── */
+.phon-panel .phon-body{white-space:normal;font-family:var(--wk);font-size:inherit;line-height:1.65;overflow-wrap:normal;}
+.phon-panel .phon-tables{display:flex;flex-direction:column;gap:18px;}
+.phon-panel .phon-lead,.phon-panel .phon-para,.phon-panel .phon-desc{font-family:var(--ipa);font-size:.9rem;line-height:1.85;color:var(--md-on-surface);white-space:pre-wrap;margin:0;}
+.phon-panel .phon-desc{font-size:.84rem;color:var(--md-on-surface-variant);}
+.phon-panel .phon-sec h3{font-size:1rem;font-weight:700;color:var(--md-primary);margin:0 0 8px;letter-spacing:.03em;display:flex;align-items:center;gap:8px;}
+.phon-panel .phon-sec h3::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--md-primary);box-shadow:0 0 0 3px rgba(45,95,139,.14);}
+.phon-panel .phon-scroll{overflow-x:auto;border:1px solid rgba(194,199,207,.36);border-radius:18px;background:var(--md-surface-container-lowest);-webkit-overflow-scrolling:touch;}
+.phon-panel .phon-table{border-collapse:separate;border-spacing:0;width:100%;margin:0;font-family:var(--wk);font-size:.88rem;line-height:1.7;border:0;border-radius:0;overflow:visible;}
+.phon-panel .phon-table td{padding:8px 12px;border-bottom:1px solid var(--md-surface-container-high);border-right:1px solid var(--md-surface-container-high);text-align:center;vertical-align:middle;white-space:nowrap;font-size:.88rem;}
+.phon-panel .phon-table tr:last-child td{border-bottom:0;}
+.phon-panel .phon-table td:last-child{border-right:0;}
+.phon-panel .phon-table tr:nth-child(even) td{background:rgba(240,243,250,.55);}
+.phon-panel .phon-table.phon-grid td{font-family:var(--ipa);}
+.phon-panel .phon-table.phon-tone td:first-child,.phon-panel .phon-table.phon-sandhi td:first-child,.phon-panel .phon-table.phon-diac td:first-child,.phon-panel .phon-table.phon-simp td:first-child{font-weight:700;color:var(--md-primary);}
+.phon-panel .phon-table.phon-sandhi td:last-child,.phon-panel .phon-table.phon-diac td:last-child,.phon-panel .phon-table.phon-simp td:last-child{text-align:left;white-space:normal;color:var(--md-on-surface-variant);font-size:.84rem;}
+.phon-panel .phon-table.phon-simp td:last-child{color:var(--md-on-surface);}
+.phon-panel .phon-table.phon-notes td{border:0;text-align:left;white-space:normal;padding:7px 10px;vertical-align:top;font-size:.86rem;line-height:1.75;}
+.phon-panel .phon-table.phon-notes td.phon-num{width:2em;text-align:right;color:var(--md-primary);font-weight:700;white-space:nowrap;padding-right:4px;}
+.phon-panel .phon-table.phon-notes tr:nth-child(even) td{background:transparent;}
+.phon-panel .phon-table.phon-notes tr+tr td{border-top:1px dashed rgba(114,119,127,.2);}
+
+/* ───── 音系介紹獨立氣泡按鈕（自頁尾提取） ───── */
+.phon-intro-row{display:flex;justify-content:center;margin:14px 0 4px;}
+.phon-intro-btn{
+  display:inline-flex;align-items:center;gap:9px;max-width:100%;padding:10px 22px;
+  border:0;border-radius:999px;background:var(--md-surface-container-lowest);color:var(--md-on-surface);
+  font-family:inherit;font-size:.88rem;font-weight:700;letter-spacing:.03em;line-height:1.5;text-align:left;
+  cursor:pointer;box-shadow:0 6px 20px rgba(27,52,84,.09), 0 1px 3px rgba(27,52,84,.05);
+  transition:background .25s var(--ease-soft),transform .2s var(--ease-spring),box-shadow .25s,color .25s;
+}
+.phon-intro-btn:hover{background:var(--md-primary-container);color:var(--md-on-primary-container);transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,52,84,.14);}
+.phon-intro-btn:active{transform:scale(.97);}
+.phon-intro-dot{width:8px;height:8px;border-radius:50%;background:#2e7d4f;flex:none;box-shadow:0 0 0 4px rgba(46,125,79,.14);animation:pulse-dot 2.8s ease-in-out infinite;}
+.phon-intro-arrow{width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-left:2px;color:var(--md-primary);transition:transform .25s var(--ease-spring);}
+.phon-intro-btn:hover .phon-intro-arrow{transform:translateX(2px) rotate(45deg);}
+@media (max-width:720px){
+  .phon-intro-btn{padding:9px 16px;font-size:.82rem;}
+  .phon-panel .phon-table{font-size:.82rem;}
+  .phon-panel .phon-table td{padding:6px 8px;font-size:.82rem;}
+  .phon-panel .phon-lead,.phon-panel .phon-para,.phon-panel .phon-desc{font-size:.84rem;}
+}
+
+
 /* ───── Common Wu vocabulary dialog ───── */
 .cihui-search{display:flex;gap:10px;margin:14px 0 4px;}
 .cihui-search input{
@@ -1070,6 +1114,9 @@ footer a:hover{text-decoration:underline;}
 </div>
 </div>
 </section>
+<div class="phon-intro-row">
+<button type="button" class="phon-intro-btn" id="phonIntroBtn" onclick="openPhonologyCurrent()"><span class="phon-intro-dot" aria-hidden="true"></span><span id="phonIntroText">請撳箇搭以瞭解蘇滬混合腔</span><span class="phon-intro-arrow" aria-hidden="true"></span></button>
+</div>
 <div id="errorBox"></div>
 <div class="results" id="results"></div>
 </div>
@@ -1078,7 +1125,6 @@ footer a:hover{text-decoration:underline;}
 <div class="footer-inner">
 <div class="footer-card">
 <p id="hitCounter" style="display:none;"></p>
-<p id="footerNote"><a href="#" onclick="showPhonologyWu(); return false;">請撳箇搭以瞭解蘇滬混合腔</a></p>
 <p id="footerData">數據來源：蘇滬混合腔（<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>）、<a href="#" onclick="showSourceInfo('qingmo'); return false;">清末蘇州話</a>、<a href="#" onclick="showSourceInfo('shanghai'); return false;">上海話</a>、<a href="#" onclick="showSourceInfo('suzhou'); return false;">蘇州話</a>、<a href="#" onclick="showSourceInfo('pingtan'); return false;">蘇州評彈音韻</a>、雪螢吳語常用詞彙（蘇州閒話）</p>
 <p id="footerInput" style="text-align:center;"><a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">吳語蘇滬混合腔輸入法請撳此鏈接</a></p>
 </div>
@@ -1560,6 +1606,7 @@ var i18n = {
     cihui_lookup: 'Common Wu Vocabulary Lookup',
     cihui_ph: 'Enter a word (Wu/Mandarin), one at a time',
     footer_note: '<strong>Note:</strong> "common language" here refers to a hybrid accent blending Suzhounese and Shanghainese (<a href="#" onclick="showPhonology(); return false;">click to learn more</a>).',
+    phon_bubble: 'click to learn more',
     counter_text: 'This page has been looked up {n} times in total — {h} by characters and {p} by romanization (online only).',
     '\u8607\u6eec\u6df7\u5408\u8154': 'common language',
     '\u6e05\u672b\u8607\u5dde\u8a71': 'Late Qing Suzhounese',
@@ -1586,6 +1633,7 @@ var i18n = {
     cihui_lookup: '\u5449\u8d8a\u8a9e\u5e38\u7528\u8a9e\u5f59\u691c\u7d22',
     cihui_ph: '\u8a9e\u5f59\u3092\u5165\u529b\uff08\u5449\u8d8a\u8a9e/\u4e2d\u56fd\u8a9e\uff09\u3001\u4e00\u5ea6\u306b\u4e00\u8a9e',
     footer_note: '<strong>\u6ce8\uff1a</strong> \u3053\u3053\u3067\u8a00\u3046\u300c\u5171\u901a\u8a9e\u300d\u3068\u306f\u3001\u8607\u5dde\u8a9e\u3068\u4e0a\u6d77\u8a9e\u306e\u6df7\u5408\u30a2\u30af\u30bb\u30f3\u30c8\u3092\u6307\u3057\u307e\u3059\u3002 (<a href="#" onclick="showPhonologyJa(); return false;">\u30af\u30ea\u30c3\u30af\u3057\u3066\u8a73\u7d30\u3092\u898b\u308b</a>)',
+    phon_bubble: 'クリックして詳細を見る',
     counter_text: '\u3053\u306e\u30da\u30fc\u30b8\u306f\u7d2f\u8a08{n}\u56de\u691c\u7d22\u3055\u308c\u307e\u3057\u305f\uff08\u6f22\u5b57{h}\u56de\u3001\u30ed\u30fc\u30de\u5b57{p}\u56de\uff09\uff08\u30aa\u30f3\u30e9\u30a4\u30f3\u306e\u307f\uff09\u3002',
     '\u8607\u6eec\u6df7\u5408\u8154': '\u5171\u901a\u8a9e',
     '\u6e05\u672b\u8607\u5dde\u8a71': '\u6e05\u4ee3\u672b\u671f\u30ce\u8607\u5dde\u8a9e',
@@ -1714,19 +1762,13 @@ function setLang(lang) {
       fi.innerHTML = fi.dataset.wu;
     }
   }
-  var noteEl = document.getElementById('footerNote');
-  if (lang === 'wu') {
-    if (noteEl) {
-      noteEl.innerHTML = '<a href="#" onclick="showPhonologyWu(); return false;">請撳箇搭以瞭解蘇滬混合腔</a>';
-      noteEl.style.display = '';
+  var phonIntroText = document.getElementById('phonIntroText');
+  if (phonIntroText) {
+    if (lang === 'wu') {
+      phonIntroText.textContent = '請撳箇搭以瞭解蘇滬混合腔';
+    } else {
+      phonIntroText.textContent = t('phon_bubble') || '請撳箇搭以瞭解蘇滬混合腔';
     }
-  } else {
-    var noteHtml = t('footer_note');
-    if (noteEl && noteHtml) {
-      noteEl.innerHTML = noteHtml;
-      noteEl.style.display = '';
-    }
-  
   }
   if (typeof renderHitCounter === 'function') renderHitCounter();
 }
@@ -1756,6 +1798,11 @@ function showPhonologyWu() {
 function closePhonologyWu() {
   document.getElementById('phonOverlayWu').classList.remove('open');
   document.body.style.overflow = '';
+}
+function openPhonologyCurrent() {
+  if (currentLang === 'en') showPhonology();
+  else if (currentLang === 'ja') showPhonologyJa();
+  else showPhonologyWu();
 }
 
 // ============ data source info popups ============
@@ -1821,103 +1868,17 @@ if (window.__wugniuLang) window.__wugniuLang.ready(setLang);
 <button class="phon-close" onclick="closePhonology()">&times;</button>
 <h2>Wu Common Language — Phonological System</h2>
 <div class="phon-body">
-The Wu common language is a mixed dialect based on two closely related Wu dialects — mid-generation Suzhounese and old Shanghainese — and incorporates phonological features of various northern Wu dialects. Its phonology and character readings have undergone editorial review and phonetic standardization. The Wu common language is a standardized variant of natural Wu dialects.
-
-27 initials:
-p [p]　ph [pʰ]　b [b]　m [m]　f [f]　v [v] 
-t [t]　th [tʰ]　d [d]　n [n]　gn [ɲ]　l [l] 
-k [k]　kh [kʰ]　g [ɡ]　ng [ŋ]　h [h]　gh [ɦ] 
-ts [ts]　tsh [tsʰ]　s [s]　z [z] 
-ci [tɕ]　chi [tɕʰ]　ji [dʑ]　shi [ɕ] 
-zero initial
-
-48 finals:
-a [ɑ]　ua [uɑ]　ia [iɑ] 
-o [o̝]　io [io̝] 
-y [ɿ]　yu [ʮ] 
-i [iᶽ] u [uᵝ~əuᵝ]¹　iu [y] 
-ie [i] e [e̞]　ue [ue̞] 
-au [ɔ]　iau [iɔ] 
-eu [ɤɯ]　ieu [iɤɯ] 
-oe [ø]　uoe [uø]　ioe [iø] 
-an [ã]　uan [uã]　ian [iã] 
-aon [ɑ̃]　uaon [uɑ̃]　iaon [iɑ̃] 
-on [oŋ]　ion [ioŋ] 
-en [ən]　uen [uən]　
-in [iɲ]　iun [yɲ] 
-aeq [aʔ]　uaeq [uaʔ]　iaeq [iaʔ]　iuaeq [yaʔ] 
-aq [ɑʔ]　iaq [iɑʔ] 
-eq [əʔ]　ueq [uəʔ]　
-iq [iɪʔieʔ]²　iuq [yeʔ] 
-oq [oʔ]　ioq [ioʔ] 
-er [əl]　n [n̩]　m [m̩]　ng [ŋ̩]
-
-Tones:
-Inbin 1: ā 44 
-Yanbin 2: ngá 223 
-Inzaon 3: à 51 
-Inchi 5: ǎ 523 
-Yanzaonchi 6: ngâ 231 
-Inzeq 7: aq 43 
-Yanzeq 8: ngaq 23
-Tone sandhi rules and tone classes (the following are Suzhou-style tone sandhi; Shanghai-style tone sandhi is also compatible). Tone class names use a digit to denote the tone of the preceding syllable. “Pre.” denotes the applicable range of preceding tones; “Post.” denotes the applicable range of following tones.
-
-1X 55-21 aba — Pre. 1, some 5, few 3 
-2X 22-44 ngaba — Pre. 2, some 6 
-3X 52-21 àba — Pre. only certain Tone 3 words such as “九” 
-5X 41-34 ǎba — Pre. some 5, most 3 
-6X 24-21 ngâba — Pre. some 6 
-7XA 55-34 aqba — Pre. 7; Post. 1, 2, some 3/5/6 
-7XB 55-52 aqbà — Pre. 7; Post. most 3/5/6 
-7XC 55-55 aqbaq — Pre. 7; Post. 7, 8 
-7XD 55-412 aqpǎ — Pre. 7; Post. individual Tone 5 
-8XA 23-52 ngaqba — Pre. 8; Post. most 1/2/3/5/6 
-8XB 23-55 ngaqbaq — Pre. 8; Post. most 7/8 
-8XD 23-412 ngaqpǎ — Pre. 8; Post. individual Tone 5 
-8XC 23-44 geqba — Pre. only certain Tone 8 words such as “箇”
-
-Tone diacritics notation:
-1X 55-21 aba — no mark 
-2X 22-44 ngaba — no mark 
-3X 52-21 àba — falling tone mark on the main vowel of the first syllable 
-5X 41-34 ǎba — fall–rising tone mark on the main vowel of the first syllable 
-6X 24-21 ngâba — rising–falling tone mark on the main vowel of the first syllable 
-7XA 55-34 aqba — no mark 
-7XB 55-52 aqbà — falling tone mark on the main vowel of the second syllable 
-7XC 55-55 aqbaq — no mark 
-7XD 55-412 aqpǎ — fall–rising tone mark on the main vowel of the second syllable 
-8XA 23-52 ngaqba — no mark 
-8XB 23-55 ngaqbaq — no mark 
-8XD 23-412 ngaqpǎ — fall–rising tone mark on the main vowel of the second syllable 
-8XC 23-44 geqba — no mark
-
-Romanized text example:
-‘Wengheqchiaon’ inyi keq senyunbu ciyu lâupha Zaonheghegho yû tsonpha Soutseughegho, sendiau yu piědiau ciyu tsonpha Soutseughegho bîn cieyon tsonpha Zaonheghegho piěthi, jiûthi zyin ciyu Zaonhegho, Soutseugho bîn kenciu yunsyu ciǎute zyin, ieusie zeqtshiu baqdoq. Donzen těyu sianciauyu Wugniu jitha faonye, Sou, Wûgniu gondon keq tshǎonsin ze thiqzyutheq, bîn ì poqbù Wugniu keq tsyǜlieu doqin tshiǰde tsyu.
-
-Simplified tone notation³:
-1X 55-21 'aba — small apostrophe before the syllable 
-2X 22-44 ngaba — no mark 
-3X 52-21 aba — no mark 
-5X 41-34 aba — no mark 
-6X 24-21 ngaba — no mark 
-7XA 55-34 aqba — no mark 
-7XB 55-52 aqba — no mark 
-7XC 55-55 aqbaq — no mark 
-7XD 55-412 aqpa — no mark 
-8XA 23-52 ngaqba — no mark 
-8XB 23-55 ngaqbaq — no mark 
-8XD 23-412 ngaqpa — no mark 
-8XC 23-44 geqba — no mark
-
-When the initials m, n, l, gn combine with yin-register tones other than tone 1 (yin ping), they are written as m', n', l', gn'. For example: 美好 (me3hau3–5x) is written m'ehau. When the initials m, n, l, gn combine with tone 1 (yin ping), they are written as 'm, 'n, 'l, 'gn. For example: 蠻好 (me1hau3–1x) is written 'mehau; 拉 (la1) is written 'la. er6 is written er; er1 is written 'er.
-
-The phonological system of the “Wu common language” is grounded in old Shanghainese and mid-generation Suzhounese. The tonal system and tone sandhi are based on mid-generation Suzhounese while remaining compatible with mid-generation Shanghainese variants. Individual character readings are based on Shanghainese and Suzhounese, cross-checked against rhyme books, with colloquial readings given priority. At the same time, innovations shared exclusively by Suzhounese and Shanghainese (i.e., innovations not found in other Wu dialects) are removed and replaced with mainstream northern Wu readings⁴.
-
-Notes:
-1.pu, phu, bu, mu, fu, vu, u are realized as [uᵝ] (i.e., [wu] → [uᵝ]); in all other cases the realization is [əuᵝ]. When the realization is [əuᵝ], the spelling may optionally be written as ou.
-2.ciq, chiq, jiq, shiq, iq/yiq, gniq are realized as [ieʔ]; in all other cases the realization is [iɪʔ].
-3.This scheme can mark Shanghai-style tone sandhi perfectly and precisely, but for Suzhou-style tone sandhi certain cases (such as 3x/5x, 2x/6x) cannot be distinguished. In such cases the reader should judge the tone class from context. The primary purpose of this scheme is for extended Wu-language romanized texts, making Wu-language input and writing faster and more convenient.
-au [ɔ], iau [iɔ], eu [ɤ], ieu [iɤ] follow Shanghainese; i is realized as [iᶽ]; iu as [y]; ie as [i] with an iq-like rhyme (the exact perception varies among speakers); all other initials, finals, and tones follow Suzhounese. Where Shanghainese and Suzhounese differ in character readings, mainstream Wu dialect readings are consulted to decide the choice (e.g.,“流” is read as lieu2 rather than the Suzhou form leu2 — i.e., Shanghainese ieu-class syllables that merged into eu in Suzhounese are all rendered as ieu;“歳” is read as se5 rather than the Shanghainese form soe5 — i.e., the mainstream Wu form with an e-like rhyme follows the Suzhou reading e). Certain phonetic features distinctive only to Suzhounese or Shanghainese are replaced with mainstream Wu readings. The vocabulary embraces both northern and southern Wu, and permits a wide range of dialectal vocabulary. The grammar, while grounded in northern Wu, draws heavily on southern Wu to restore traditional Wu grammar and reduce Mandarin influence.
+<div class="phon-tables">
+<p class="phon-lead">The Wu common language is a mixed dialect based on two closely related Wu dialects — mid-generation Suzhounese and old Shanghainese — and incorporates phonological features of various northern Wu dialects. Its phonology and character readings have undergone editorial review and phonetic standardization. The Wu common language is a standardized variant of natural Wu dialects.</p>
+<section class="phon-sec"><h3>27 initials:</h3><div class="phon-scroll"><table class="phon-table phon-grid"><tbody><tr><td>p [p]</td><td>ph [pʰ]</td><td>b [b]</td><td>m [m]</td><td>f [f]</td><td>v [v]</td></tr><tr><td>t [t]</td><td>th [tʰ]</td><td>d [d]</td><td>n [n]</td><td>gn [ɲ]</td><td>l [l]</td></tr><tr><td>k [k]</td><td>kh [kʰ]</td><td>g [ɡ]</td><td>ng [ŋ]</td><td>h [h]</td><td>gh [ɦ]</td></tr><tr><td>ts [ts]</td><td>tsh [tsʰ]</td><td>s [s]</td><td>z [z]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>ci [tɕ]</td><td>chi [tɕʰ]</td><td>ji [dʑ]</td><td>shi [ɕ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>zero initial</td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>48 finals:</h3><div class="phon-scroll"><table class="phon-table phon-grid"><tbody><tr><td>a [ɑ]</td><td>ua [uɑ]</td><td>ia [iɑ]</td><td class="phon-blank"></td></tr><tr><td>o [o̝]</td><td>io [io̝]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>y [ɿ]</td><td>yu [ʮ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>i [iᶽ]</td><td>u [uᵝ~əuᵝ]¹</td><td>iu [y]</td><td class="phon-blank"></td></tr><tr><td>ie [i]</td><td>e [e̞]</td><td>ue [ue̞]</td><td class="phon-blank"></td></tr><tr><td>au [ɔ]</td><td>iau [iɔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>eu [ɤɯ]</td><td>ieu [iɤɯ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>oe [ø]</td><td>uoe [uø]</td><td>ioe [iø]</td><td class="phon-blank"></td></tr><tr><td>an [ã]</td><td>uan [uã]</td><td>ian [iã]</td><td class="phon-blank"></td></tr><tr><td>aon [ɑ̃]</td><td>uaon [uɑ̃]</td><td>iaon [iɑ̃]</td><td class="phon-blank"></td></tr><tr><td>on [oŋ]</td><td>ion [ioŋ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>en [ən]</td><td>uen [uən]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>in [iɲ]</td><td>iun [yɲ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>aeq [aʔ]</td><td>uaeq [uaʔ]</td><td>iaeq [iaʔ]</td><td>iuaeq [yaʔ]</td></tr><tr><td>aq [ɑʔ]</td><td>iaq [iɑʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>eq [əʔ]</td><td>ueq [uəʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>iq [iɪʔieʔ]²</td><td>iuq [yeʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>oq [oʔ]</td><td>ioq [ioʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>er [əl]</td><td>n [n̩]</td><td>m [m̩]</td><td>ng [ŋ̩]</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>Tones:</h3><div class="phon-scroll"><table class="phon-table phon-tone"><tbody><tr><td>Inbin 1:</td><td>ā</td><td>44</td></tr><tr><td>Yanbin 2:</td><td>ngá</td><td>223</td></tr><tr><td>Inzaon 3:</td><td>à</td><td>51</td></tr><tr><td>Inchi 5:</td><td>ǎ</td><td>523</td></tr><tr><td>Yanzaonchi 6:</td><td>ngâ</td><td>231</td></tr><tr><td>Inzeq 7:</td><td>aq</td><td>43</td></tr><tr><td>Yanzeq 8:</td><td>ngaq</td><td>23</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>Tone sandhi rules and tone classes (the following are Suzhou-style tone sandhi; Shanghai-style tone sandhi is also compatible). Tone class names use a digit to denote the tone of the preceding syllable. “Pre.” denotes the applicable range of preceding tones; “Post.” denotes the applicable range of following tones.</h3><div class="phon-scroll"><table class="phon-table phon-sandhi"><tbody><tr><td>1X</td><td>55-21</td><td>aba</td><td>— Pre. 1, some 5, few 3 </td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>— Pre. 2, some 6 </td></tr><tr><td>3X</td><td>52-21</td><td>àba</td><td>— Pre. only certain Tone 3 words such as “九” </td></tr><tr><td>5X</td><td>41-34</td><td>ǎba</td><td>— Pre. some 5, most 3 </td></tr><tr><td>6X</td><td>24-21</td><td>ngâba</td><td>— Pre. some 6 </td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>— Pre. 7; Post. 1, 2, some 3/5/6 </td></tr><tr><td>7XB</td><td>55-52</td><td>aqbà</td><td>— Pre. 7; Post. most 3/5/6 </td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>— Pre. 7; Post. 7, 8 </td></tr><tr><td>7XD</td><td>55-412</td><td>aqpǎ</td><td>— Pre. 7; Post. individual Tone 5 </td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>— Pre. 8; Post. most 1/2/3/5/6 </td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>— Pre. 8; Post. most 7/8 </td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpǎ</td><td>— Pre. 8; Post. individual Tone 5 </td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>— Pre. only certain Tone 8 words such as “箇”</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>Tone diacritics notation:</h3><div class="phon-scroll"><table class="phon-table phon-diac"><tbody><tr><td>1X</td><td>55-21</td><td>aba</td><td>— no mark </td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>— no mark </td></tr><tr><td>3X</td><td>52-21</td><td>àba</td><td>— falling tone mark on the main vowel of the first syllable </td></tr><tr><td>5X</td><td>41-34</td><td>ǎba</td><td>— fall–rising tone mark on the main vowel of the first syllable </td></tr><tr><td>6X</td><td>24-21</td><td>ngâba</td><td>— rising–falling tone mark on the main vowel of the first syllable </td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>— no mark </td></tr><tr><td>7XB</td><td>55-52</td><td>aqbà</td><td>— falling tone mark on the main vowel of the second syllable </td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>— no mark </td></tr><tr><td>7XD</td><td>55-412</td><td>aqpǎ</td><td>— fall–rising tone mark on the main vowel of the second syllable </td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>— no mark </td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>— no mark </td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpǎ</td><td>— fall–rising tone mark on the main vowel of the second syllable </td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>— no mark</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>Romanized text example:</h3><p class="phon-para">‘Wengheqchiaon’ inyi keq senyunbu ciyu lâupha Zaonheghegho yû tsonpha Soutseughegho, sendiau yu piědiau ciyu tsonpha Soutseughegho bîn cieyon tsonpha Zaonheghegho piěthi, jiûthi zyin ciyu Zaonhegho, Soutseugho bîn kenciu yunsyu ciǎute zyin, ieusie zeqtshiu baqdoq. Donzen těyu sianciauyu Wugniu jitha faonye, Sou, Wûgniu gondon keq tshǎonsin ze thiqzyutheq, bîn ì poqbù Wugniu keq tsyǜlieu doqin tshiǰde tsyu.</p></section>
+<section class="phon-sec"><h3>Simplified tone notation³:</h3><div class="phon-scroll"><table class="phon-table phon-simp"><tbody><tr><td>1X</td><td>55-21</td><td>'aba</td><td>— small apostrophe before the syllable </td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>— no mark </td></tr><tr><td>3X</td><td>52-21</td><td>aba</td><td>— no mark </td></tr><tr><td>5X</td><td>41-34</td><td>aba</td><td>— no mark </td></tr><tr><td>6X</td><td>24-21</td><td>ngaba</td><td>— no mark </td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>— no mark </td></tr><tr><td>7XB</td><td>55-52</td><td>aqba</td><td>— no mark </td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>— no mark </td></tr><tr><td>7XD</td><td>55-412</td><td>aqpa</td><td>— no mark </td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>— no mark </td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>— no mark </td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpa</td><td>— no mark </td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>— no mark</td></tr></tbody></table></div><p class="phon-para">When the initials m, n, l, gn combine with yin-register tones other than tone 1 (yin ping), they are written as m', n', l', gn'. For example: 美好 (me3hau3–5x) is written m'ehau. When the initials m, n, l, gn combine with tone 1 (yin ping), they are written as 'm, 'n, 'l, 'gn. For example: 蠻好 (me1hau3–1x) is written 'mehau; 拉 (la1) is written 'la. er6 is written er; er1 is written 'er.</p><p class="phon-para">The phonological system of the “Wu common language” is grounded in old Shanghainese and mid-generation Suzhounese. The tonal system and tone sandhi are based on mid-generation Suzhounese while remaining compatible with mid-generation Shanghainese variants. Individual character readings are based on Shanghainese and Suzhounese, cross-checked against rhyme books, with colloquial readings given priority. At the same time, innovations shared exclusively by Suzhounese and Shanghainese (i.e., innovations not found in other Wu dialects) are removed and replaced with mainstream northern Wu readings⁴.</p></section>
+<section class="phon-sec"><h3>Notes:</h3><div class="phon-scroll"><table class="phon-table phon-notes"><tbody><tr><td>1.</td><td>pu, phu, bu, mu, fu, vu, u are realized as [uᵝ] (i.e., [wu] → [uᵝ]); in all other cases the realization is [əuᵝ]. When the realization is [əuᵝ], the spelling may optionally be written as ou.</td></tr><tr><td>2.</td><td>ciq, chiq, jiq, shiq, iq/yiq, gniq are realized as [ieʔ]; in all other cases the realization is [iɪʔ].</td></tr><tr><td>3.</td><td>This scheme can mark Shanghai-style tone sandhi perfectly and precisely, but for Suzhou-style tone sandhi certain cases (such as 3x/5x, 2x/6x) cannot be distinguished. In such cases the reader should judge the tone class from context. The primary purpose of this scheme is for extended Wu-language romanized texts, making Wu-language input and writing faster and more convenient.</td></tr><tr><td class="phon-blank"></td><td>au [ɔ], iau [iɔ], eu [ɤ], ieu [iɤ] follow Shanghainese; i is realized as [iᶽ]; iu as [y]; ie as [i] with an iq-like rhyme (the exact perception varies among speakers); all other initials, finals, and tones follow Suzhounese. Where Shanghainese and Suzhounese differ in character readings, mainstream Wu dialect readings are consulted to decide the choice (e.g.,“流” is read as lieu2 rather than the Suzhou form leu2 — i.e., Shanghainese ieu-class syllables that merged into eu in Suzhounese are all rendered as ieu;“歳” is read as se5 rather than the Shanghainese form soe5 — i.e., the mainstream Wu form with an e-like rhyme follows the Suzhou reading e). Certain phonetic features distinctive only to Suzhounese or Shanghainese are replaced with mainstream Wu readings. The vocabulary embraces both northern and southern Wu, and permits a wide range of dialectal vocabulary. The grammar, while grounded in northern Wu, draws heavily on southern Wu to restore traditional Wu grammar and reduce Mandarin influence.</td></tr></tbody></table></div></section>
+</div>
 </div>
 </div>
 </div>
@@ -1926,103 +1887,17 @@ au [ɔ], iau [iɔ], eu [ɤ], ieu [iɤ] follow Shanghainese; i is realized as [i�
 <button class="phon-close" onclick="closePhonologyJa()">&times;</button>
 <h2>呉越共通語 — 音韻体系</h2>
 <div class="phon-body">
-呉越共通語は、中派蘇州語と老派上海語という近接する二つの呉越語方言を基礎とし、北部呉越語の諸方言の音韻特徴を参考にした混合的な腔口である。呉越共通語の音系と字音は、審音および音声規範を経たものである。呉越共通語は、呉越語の自然方言の規範化変体に属する。
-
-声母27個 
-p[p] ph[pʰ] b[b] m[m] f[f] v[v] 
-t[t] th[tʰ] d[d] n[n] gn[ɲ] l[l] 
-k[k] kh[kʰ] g[ɡ] ng[ŋ] h[h] gh[ɦ] 
-ts[ts] tsh[tsʰ] s[s] z[z] 
-ci[tɕ] chi[tɕʰ] ji[dʑ] shi[ɕ] 
-零声母
-
-韻母48個 
-a[ɑ] ua[uɑ] ia[iɑ] 
-o[o̝] io[io̝] 
-y[ɿ] yu[ʮ] 
-i[iᶽ] u[uᵝ~əuᵝ]¹ iu[y] 
-ie[i] e[e̞] ue[ue̞] 
-au[ɔ] iau[iɔ] 
-eu[ɤɯ] ieu[iɤɯ] 
-oe[ø] uoe[uø] ioe[iø] 
-an[ã] uan[uã] ian[iã] 
-aon[ɑ̃] uaon[uɑ̃] iaon[iɑ̃] 
-on[oŋ] ion[ioŋ] 
-en[ən] uen[uən] 
-in[iɲ] iun[yɲ] 
-aeq[aʔ] uaeq[uaʔ] iaeq[iaʔ] iuaeq[yaʔ] 
-aq[ɑʔ] iaq[iɑʔ] 
-eq[əʔ] ueq[uəʔ] 
-iq[iɪʔieʔ]² iuq[yeʔ] 
-oq[oʔ] ioq[ioʔ] 
-er[əl] n[n̩] m[m̩] ng[ŋ̩]
-
-声調 
-陰平1 ā 44 
-陽平2 ngá 223 
-陰上3 à 51 
-陰去5 ǎ 523 
-陽上去6 ngâ 231 
-陰入7 aq 43 
-陽入8 ngaq 23
-
-変調規則および調類（以下は蘇州式変調であり、上海式変調にも対応する） 
-調類名の数字は前字の声調を表す。「前」は適用される前字の範囲、「後」は適用される後字の範囲を示す。 
-1X 55-21 aba 前1、一部5、少数3に使用 
-2X 22-44 ngaba 前2、一部6に使用 
-3X 52-21 àba 前は3調の「九」等の特定の字のみに使用 
-5X 41-34 ǎba 前一部5、大部分3に使用 
-6X 24-21 ngâba 前一部6に使用 
-7XA 55-34 aqba 前7、後1・2・一部3・5・6に使用 
-7XB 55-52 aqbà 前7、後大部分3・5・6に使用 
-7XC 55-55 aqbaq 前7、後7・8に使用 
-7XD 55-412 aqpǎ 前7、後個別の5に使用 
-8XA 23-52 ngaqba 前8、後大部分1・2・3・5・6に使用 
-8XB 23-55 ngaqbaq 前8、後大部分7・8に使用 
-8XD 23-412 ngaqpǎ 前8、後個別の5に使用 
-8XC 23-44 geqba 前は8調の「箇」等の特定の字のみに使用
-
-声調符号標記法 
-1X 55-21 aba 標記なし 
-2X 22-44 ngaba 標記なし 
-3X 52-21 àba 第一音節の主母音に下降調符号を標記 
-5X 41-34 ǎba 第一音節の主母音に降昇調符号を標記 
-6X 24-21 ngâba 第一音節の主母音に昇降調符号を標記 
-7XA 55-34 aqba 標記なし 
-7XB 55-52 aqbà 第二音節の主母音に下降調符号を標記 
-7XC 55-55 aqbaq 標記なし 
-7XD 55-412 aqpǎ 第二音節の主母音に降昇調符号を標記 
-8XA 23-52 ngaqba 標記なし 
-8XB 23-55 ngaqbaq 標記なし 
-8XD 23-412 ngaqpǎ 第二音節の主母音に降昇調符号を標記 
-8XC 23-44 geqba 標記なし
-
-ローマ字表記の例文 
-‘Wengheqchiaon’ inyi keq senyunbu ciyu lâupha Zaonheghegho yû tsonpha Soutseughegho, sendiau yû piědiau ciyu tsonpha Soutseughegho bîn cieyon tsonpha Zaonheghegho piěthi, jiûthi zyin ciyu Zaonhegho, Soutseugho bîn kenciu yunsyu ciǎute zyin, ieusie zeqtshiu baqdoq. Donzen těyu sianciauyu Wugniu jitha faonye, Sou, Wûgniu gondon keq tshǎonsin ze thiqzyutheq, bîn ì poqbù Wugniu keq tsyǜlieu doqin tshiǰde tsyu.
-
-声調簡略標記法³ 
-1X 55-21 'aba 音節の前に小アポストロフィを標記 
-2X 22-44 ngaba 標記なし 
-3X 52-21 aba 標記なし 
-5X 41-34 aba 標記なし 
-6X 24-21 ngaba 標記なし 
-7XA 55-34 aqba 標記なし 
-7XB 55-52 aqba 標記なし 
-7XC 55-55 aqbaq 標記なし 
-7XD 55-412 aqpa 標記なし 
-8XA 23-52 ngaqba 標記なし 
-8XB 23-55 ngaqbaq 標記なし 
-8XD 23-412 ngaqpa 標記なし 
-8XC 23-44 geqba 標記なし 
-声母m、n、l、gnが1声（陰平）以外の陰声調と結合するときは、m'、n'、l'、gn'と標記する。例：美好（me3hau3-5x）はm'ehau。声母m、n、l、gnが1声（陰平）と結合するときは、'm、'n、'l、'gnと標記する。例：蠻好（me1hau3-1x）は'mehau、拉la1は'la。er6はer、er1は'erとする。
-
-「呉越共通語」の音系の声韻部は老派上海語と中派蘇州語に基づき、声調と変調は中派蘇州語に基づいて中派上海語の変体にも対応し、個々の字音は上海語・蘇州語に基づいて韻書により校正され、白読が優先される。同時に、呉越語の他の方言と比べて蘇州語・上海語のみに見られる共通の革新はすべて除去され、北部呉越語の主流的な読みに置き換えられる⁴。 
-
-注： 
-1.具体的にはpu、phu、bu、mu、fu、vu、uは[uᵝ]（[wu]は/uᵝ/と読む）と発音し、それ以外の場合は[əuᵝ]と発音する。[əuᵝ]と発音する場合は、ouと綴ることもできる。 
-2.具体的にはciq、chiq、jiq、shiq、iq/yiq、gniqは[ieʔ]と発音し、それ以外の場合は[iɪʔ]と発音する。 
-3.この方式は上海式変調を完璧かつ正確に標記できるが、蘇州式変調の一部の場合（3x/5x、2x/6xなど）は区別できない。このような場合は文脈から調類を判断する必要がある。この方式本来の目的は、長文の呉越語ローマ字文において呉越語の入力と表記をより迅速かつ簡便にすることにある。 
-4.具体的にはau[ɔ]、iau[iɔ]、eu[ɤ]、ieu[iɤ]は上海語に従い、iは[iᶽ]、iuは[y]、ieは[i]でiqに近い韻（話者により発音の感じ方が異なる）、その他の声韻調は蘇州語に従う。上海語と蘇州語で字音が異なる場合は呉越語の主流方言を参考にして取捨を決める（例：「流」は蘇州音leu2ではなくlieu2と読む——すなわち蘇州語でeuに合流した上海語のieu韻字はすべてieuとする、「歲」は上海音soe5ではなくse5と読む——すなわち呉越語の主流が類e韻であり蘇州語のeに従う）。蘇州語または上海語のみに特有の音声的特徴は呉越語の主流的な読みに置き換える。語彙は南北呉越語を包含し、幅広い方言的語彙を許容する。文法は北部呉越語を基盤としながら南呉越語を大幅に参考にして伝統的な呉越語の文法を復元し、官話の影響を軽減するなどしている。
+<div class="phon-tables">
+<p class="phon-lead">呉越共通語は、中派蘇州語と老派上海語という近接する二つの呉越語方言を基礎とし、北部呉越語の諸方言の音韻特徴を参考にした混合的な腔口である。呉越共通語の音系と字音は、審音および音声規範を経たものである。呉越共通語は、呉越語の自然方言の規範化変体に属する。</p>
+<section class="phon-sec"><h3>声母27個</h3><div class="phon-scroll"><table class="phon-table phon-grid"><tbody><tr><td>p[p]</td><td>ph[pʰ]</td><td>b[b]</td><td>m[m]</td><td>f[f]</td><td>v[v]</td></tr><tr><td>t[t]</td><td>th[tʰ]</td><td>d[d]</td><td>n[n]</td><td>gn[ɲ]</td><td>l[l]</td></tr><tr><td>k[k]</td><td>kh[kʰ]</td><td>g[ɡ]</td><td>ng[ŋ]</td><td>h[h]</td><td>gh[ɦ]</td></tr><tr><td>ts[ts]</td><td>tsh[tsʰ]</td><td>s[s]</td><td>z[z]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>ci[tɕ]</td><td>chi[tɕʰ]</td><td>ji[dʑ]</td><td>shi[ɕ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>零声母</td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>韻母48個</h3><div class="phon-scroll"><table class="phon-table phon-grid"><tbody><tr><td>a[ɑ]</td><td>ua[uɑ]</td><td>ia[iɑ]</td><td class="phon-blank"></td></tr><tr><td>o[o̝]</td><td>io[io̝]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>y[ɿ]</td><td>yu[ʮ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>i[iᶽ]</td><td>u[uᵝ~əuᵝ]¹</td><td>iu[y]</td><td class="phon-blank"></td></tr><tr><td>ie[i]</td><td>e[e̞]</td><td>ue[ue̞]</td><td class="phon-blank"></td></tr><tr><td>au[ɔ]</td><td>iau[iɔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>eu[ɤɯ]</td><td>ieu[iɤɯ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>oe[ø]</td><td>uoe[uø]</td><td>ioe[iø]</td><td class="phon-blank"></td></tr><tr><td>an[ã]</td><td>uan[uã]</td><td>ian[iã]</td><td class="phon-blank"></td></tr><tr><td>aon[ɑ̃]</td><td>uaon[uɑ̃]</td><td>iaon[iɑ̃]</td><td class="phon-blank"></td></tr><tr><td>on[oŋ]</td><td>ion[ioŋ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>en[ən]</td><td>uen[uən]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>in[iɲ]</td><td>iun[yɲ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>aeq[aʔ]</td><td>uaeq[uaʔ]</td><td>iaeq[iaʔ]</td><td>iuaeq[yaʔ]</td></tr><tr><td>aq[ɑʔ]</td><td>iaq[iɑʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>eq[əʔ]</td><td>ueq[uəʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>iq[iɪʔieʔ]²</td><td>iuq[yeʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>oq[oʔ]</td><td>ioq[ioʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>er[əl]</td><td>n[n̩]</td><td>m[m̩]</td><td>ng[ŋ̩]</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>声調</h3><div class="phon-scroll"><table class="phon-table phon-tone"><tbody><tr><td>陰平1</td><td>ā</td><td>44</td></tr><tr><td>陽平2</td><td>ngá</td><td>223</td></tr><tr><td>陰上3</td><td>à</td><td>51</td></tr><tr><td>陰去5</td><td>ǎ</td><td>523</td></tr><tr><td>陽上去6</td><td>ngâ</td><td>231</td></tr><tr><td>陰入7</td><td>aq</td><td>43</td></tr><tr><td>陽入8</td><td>ngaq</td><td>23</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>変調規則および調類（以下は蘇州式変調であり、上海式変調にも対応する）</h3><p class="phon-desc">調類名の数字は前字の声調を表す。「前」は適用される前字の範囲、「後」は適用される後字の範囲を示す。 </p><div class="phon-scroll"><table class="phon-table phon-sandhi"><tbody><tr><td>1X</td><td>55-21</td><td>aba</td><td>前1、一部5、少数3に使用 </td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>前2、一部6に使用 </td></tr><tr><td>3X</td><td>52-21</td><td>àba</td><td>前は3調の「九」等の特定の字のみに使用 </td></tr><tr><td>5X</td><td>41-34</td><td>ǎba</td><td>前一部5、大部分3に使用 </td></tr><tr><td>6X</td><td>24-21</td><td>ngâba</td><td>前一部6に使用 </td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>前7、後1・2・一部3・5・6に使用 </td></tr><tr><td>7XB</td><td>55-52</td><td>aqbà</td><td>前7、後大部分3・5・6に使用 </td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>前7、後7・8に使用 </td></tr><tr><td>7XD</td><td>55-412</td><td>aqpǎ</td><td>前7、後個別の5に使用 </td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>前8、後大部分1・2・3・5・6に使用 </td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>前8、後大部分7・8に使用 </td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpǎ</td><td>前8、後個別の5に使用 </td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>前は8調の「箇」等の特定の字のみに使用</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>声調符号標記法</h3><div class="phon-scroll"><table class="phon-table phon-diac"><tbody><tr><td>1X</td><td>55-21</td><td>aba</td><td>標記なし </td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>標記なし </td></tr><tr><td>3X</td><td>52-21</td><td>àba</td><td>第一音節の主母音に下降調符号を標記 </td></tr><tr><td>5X</td><td>41-34</td><td>ǎba</td><td>第一音節の主母音に降昇調符号を標記 </td></tr><tr><td>6X</td><td>24-21</td><td>ngâba</td><td>第一音節の主母音に昇降調符号を標記 </td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>標記なし </td></tr><tr><td>7XB</td><td>55-52</td><td>aqbà</td><td>第二音節の主母音に下降調符号を標記 </td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>標記なし </td></tr><tr><td>7XD</td><td>55-412</td><td>aqpǎ</td><td>第二音節の主母音に降昇調符号を標記 </td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>標記なし </td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>標記なし </td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpǎ</td><td>第二音節の主母音に降昇調符号を標記 </td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>標記なし</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>ローマ字表記の例文</h3><p class="phon-para">‘Wengheqchiaon’ inyi keq senyunbu ciyu lâupha Zaonheghegho yû tsonpha Soutseughegho, sendiau yû piědiau ciyu tsonpha Soutseughegho bîn cieyon tsonpha Zaonheghegho piěthi, jiûthi zyin ciyu Zaonhegho, Soutseugho bîn kenciu yunsyu ciǎute zyin, ieusie zeqtshiu baqdoq. Donzen těyu sianciauyu Wugniu jitha faonye, Sou, Wûgniu gondon keq tshǎonsin ze thiqzyutheq, bîn ì poqbù Wugniu keq tsyǜlieu doqin tshiǰde tsyu.</p></section>
+<section class="phon-sec"><h3>声調簡略標記法³</h3><div class="phon-scroll"><table class="phon-table phon-simp"><tbody><tr><td>1X</td><td>55-21</td><td>'aba</td><td>音節の前に小アポストロフィを標記 </td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>標記なし </td></tr><tr><td>3X</td><td>52-21</td><td>aba</td><td>標記なし </td></tr><tr><td>5X</td><td>41-34</td><td>aba</td><td>標記なし </td></tr><tr><td>6X</td><td>24-21</td><td>ngaba</td><td>標記なし </td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>標記なし </td></tr><tr><td>7XB</td><td>55-52</td><td>aqba</td><td>標記なし </td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>標記なし </td></tr><tr><td>7XD</td><td>55-412</td><td>aqpa</td><td>標記なし </td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>標記なし </td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>標記なし </td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpa</td><td>標記なし </td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>標記なし </td></tr></tbody></table></div><p class="phon-para">声母m、n、l、gnが1声（陰平）以外の陰声調と結合するときは、m'、n'、l'、gn'と標記する。例：美好（me3hau3-5x）はm'ehau。声母m、n、l、gnが1声（陰平）と結合するときは、'm、'n、'l、'gnと標記する。例：蠻好（me1hau3-1x）は'mehau、拉la1は'la。er6はer、er1は'erとする。</p><p class="phon-para">「呉越共通語」の音系の声韻部は老派上海語と中派蘇州語に基づき、声調と変調は中派蘇州語に基づいて中派上海語の変体にも対応し、個々の字音は上海語・蘇州語に基づいて韻書により校正され、白読が優先される。同時に、呉越語の他の方言と比べて蘇州語・上海語のみに見られる共通の革新はすべて除去され、北部呉越語の主流的な読みに置き換えられる⁴。</p></section>
+<section class="phon-sec"><h3>注：</h3><div class="phon-scroll"><table class="phon-table phon-notes"><tbody><tr><td>1.</td><td>具体的にはpu、phu、bu、mu、fu、vu、uは[uᵝ]（[wu]は/uᵝ/と読む）と発音し、それ以外の場合は[əuᵝ]と発音する。[əuᵝ]と発音する場合は、ouと綴ることもできる。 </td></tr><tr><td>2.</td><td>具体的にはciq、chiq、jiq、shiq、iq/yiq、gniqは[ieʔ]と発音し、それ以外の場合は[iɪʔ]と発音する。 </td></tr><tr><td>3.</td><td>この方式は上海式変調を完璧かつ正確に標記できるが、蘇州式変調の一部の場合（3x/5x、2x/6xなど）は区別できない。このような場合は文脈から調類を判断する必要がある。この方式本来の目的は、長文の呉越語ローマ字文において呉越語の入力と表記をより迅速かつ簡便にすることにある。 </td></tr><tr><td>4.</td><td>具体的にはau[ɔ]、iau[iɔ]、eu[ɤ]、ieu[iɤ]は上海語に従い、iは[iᶽ]、iuは[y]、ieは[i]でiqに近い韻（話者により発音の感じ方が異なる）、その他の声韻調は蘇州語に従う。上海語と蘇州語で字音が異なる場合は呉越語の主流方言を参考にして取捨を決める（例：「流」は蘇州音leu2ではなくlieu2と読む——すなわち蘇州語でeuに合流した上海語のieu韻字はすべてieuとする、「歲」は上海音soe5ではなくse5と読む——すなわち呉越語の主流が類e韻であり蘇州語のeに従う）。蘇州語または上海語のみに特有の音声的特徴は呉越語の主流的な読みに置き換える。語彙は南北呉越語を包含し、幅広い方言的語彙を許容する。文法は北部呉越語を基盤としながら南呉越語を大幅に参考にして伝統的な呉越語の文法を復元し、官話の影響を軽減するなどしている。</td></tr></tbody></table></div></section>
+</div>
 </div>
 </div>
 </div>
@@ -2031,119 +1906,17 @@ er[əl] n[n̩] m[m̩] ng[ŋ̩]
 <button class="phon-close" onclick="closePhonologyWu()">&times;</button>
 <h2>蘇滬混合腔 — 音韻體系</h2>
 <div class="phon-body">
-蘇滬混合腔是吳語以中派蘇州話與老派上海話箇兩種接近个吳語方言爲基礎，兼考北部吳語諸方言音韻特徵个混合腔口。蘇滬混合腔个音系與字音經過仔審音與語音規範哉。蘇滬混合腔屬於吳語自然方言个規範化變體。
-
-聲母27隻
-p[p] ph[pʰ] b[b] m[m] f[f] v[v]
-t[t] th[tʰ] d[d] n[n] gn[ɲ] l[l]
-k[k] kh[kʰ] g[ɡ] ng[ŋ] h[h] gh[ɦ]
-ts[ts] tsh[tsʰ] s[s] z[z]
-ci[tɕ] chi[tɕʰ] ji[dʑ] shi[ɕ]
-零聲母
-
-韻母48隻
-a[ɑ] ua[uɑ] ia[iɑ]
-o[o̝] io[io̝]
-y[ɿ] yu[ʮ]
-i[iᶽ] u[uᵝ~əuᵝ]¹ iu[y]
-ie[i] e[e̞] ue[ue̞]
-au[ɔ] iau[iɔ]
-eu[ɤɯ] ieu[iɤɯ]
-oe[ø] uoe[uø] ioe[iø]
-an[ã] uan[uã] ian[iã]
-aon[ɑ̃] uaon[uɑ̃] iaon[iɑ̃]
-on[oŋ] ion[ioŋ]
-en[ən] uen[uən] in[iɲ] iun[yɲ]
-aeq[aʔ] uaeq[uaʔ] iaeq[iaʔ] iuaeq[yaʔ]
-aq[ɑʔ] iaq[iɑʔ]
-eq[əʔ] ueq[uəʔ] iq[iɪʔ~ieʔ]² iuq[yeʔ]
-oq[oʔ] ioq[ioʔ]
-er[əl] n[n̩] m[m̩] ng[ŋ̩]
-
-聲調
-陰平1 
-ā 44
-陽平2
-ngá 223
-陰上3
-à 51
-陰去5
-ǎ 523
-陽上去6
-ngâ 231
-陰入7
-aq 43
-陽入8 
-ngaq 23
-
-變調規則及調類（以下爲蘇式變調，亦相容滬式變調）
-調類名數字表前字調，備註「前」表適用前字範圍，「後」表適用後字範圍
-1X 55-21 aba
-前1部分5少部分3用
-2X 22-44 ngaba
-前2部分6用
-3X 52-21 àba
-前僅3調「九」等特定字用
-5X 41-34 ǎba
-前部分5大部分3用
-6X 24-21 ngâba
-前部分6用
-7XA 55-34 aqba
-前7後12部分356用
-7XB 55-52 aqbà
-前7後大部分356用
-7XC 55-55 aqbaq
-前7後78用
-7XD 55-412 aqpǎ
-前7後个別5用
-8XA 23-52 ngaqba
-前8後大部分12356用
-8XB 23-55 ngaqbaq
-前8後大部分78用
-8XD 23-412 ngaqpǎ
-前8後个別5用
-8XC 23-44 geqba
-前僅8調「箇」等特定字用
-
-聲調符號標記法
-1X 55-21 aba 弗標
-2X 22-44 ngaba 弗標
-3X 52-21 àba 第一隻音節主母音標降調
-5X 41-34 ǎba 第一隻音節主母音標降升調
-6X 24-21 ngâba 第一隻音節主母音標升降調
-7XA 55-34 aqba 弗標
-7XB 55-52 aqbà 第二隻音節主母音標降調
-7XC 55-55 aqbaq 弗標
-7XD 55-412 aqpǎ 第二隻音節主母音標降升調
-8XA 23-52 ngaqba 弗標
-8XB 23-55 ngaqbaq 弗標
-8XD 23-412 ngaqpǎ 第二隻音節主母音標降升調
-8XC 23-44 geqba 弗標
-拼音文示例
-‘Wengheqchiaon’ inyi keq senyunbu ciyu lâupha Zaonheghegho yû tsonpha Soutseughegho, sendiau yû piědiau ciyu tsonpha Soutseughegho bîn cieyon tsonpha Zaonheghegho piěthi, jiûthi zyin ciyu Zaonhegho, Soutseugho bîn kenciu yunsyu ciǎute zyin, ieusie zeqtshiu baqdoq. Donzen těyu sianciauyu Wugniu jitha faonye, Sou, Wûgniu gondon keq tshǎonsin ze thiqzyutheq, bîn ì poqbù Wugniu keq tsyǜlieu doqin tshiǰde tsyu.
-
-聲調簡化標記法³
-1X 55-21 'aba 音節前標小撇
-2X 22-44 ngaba 弗標
-3X 52-21 aba 弗標
-5X 41-34 aba 弗標
-6X 24-21 ngaba 弗標
-7XA 55-34 aqba 弗標
-7XB 55-52 aqba 弗標
-7XC 55-55 aqbaq 弗標
-7XD 55-412 aqpa 弗標
-8XA 23-52 ngaqba 弗標
-8XB 23-55 ngaqbaq 弗標
-8XD 23-412 ngaqpa 弗標
-8XC 23-44 geqba 弗標
-當聲母m n l gn搭配除1聲（陰平）外个陰聲調辰，記作m' n' l' gn'，如：美好（me3hau3-5x）爲m'ehau；當聲母m n l gn搭配1聲（陰平）辰，記作'm 'n 'l 'gn，如：蠻好（me1hau3-1x）爲'mehau，拉la1爲'la。er6爲er，er1爲'er。
-
-「混合腔」音系个聲韻部基於老派上海閒話與中派蘇州閒話，聲調與變調基於中派蘇州閒話並相容中派上海閒話變體，具體字音基於上海話、蘇州話並根據韻書校對字音，優先擇取白讀。同辰相較於吳語其他方言，蘇、滬語共同个創新儕剔除脫，並以北部吳語个主流讀音取代之⁴。
-注釋：
-1.具體爲pu、phu、bu、mu、fu、vu、u[wu讀/uᵝ]，其餘情況讀[əuᵝ]。讀[əuᵝ]个辰光好拼寫成功ou。
-2.具體爲ciq、chiq、jiq、shiq、iq/yiq、gniq讀[ieʔ]，其餘情況讀[iɪʔ]。
-3.該方案好完美、精確介標記滬式變調，但蘇式變調部分情況（如3x/5x、2x/6x）區分弗了。箇種情況見著末要自家判斷調類。該方案个本意是用於大段个吳語拼音文、喊吳語文輸入搭書寫更加便當快速。
-4.具體爲au[ɔ]、iau[iɔ]、eu[ɤ]、ieu[iɤ]從滬、i讀[iᶽ]、iu讀[y]、ie讀[i]與iq近韻（弗同人口音有別感受亦不同），其餘聲韻調從蘇，滬蘇弗同字音參考吳語主流方言判斷取捨（如「流」讀如lieu2而非蘇音leu2即蘇音中併入eu之滬音ieu韻字皆爲ieu，如「歲」讀如se5而非滬音soe5即吳語主流爲類e韻從蘇讀e），部分蘇滬特色音改從吳語主流；辭彙包容南北吳並容許大量方言詞彙；語法在北吳基礎上向參考南吳大幅還原傳統吳語語法、減少官話影響等。
+<div class="phon-tables">
+<p class="phon-lead">蘇滬混合腔是吳語以中派蘇州話與老派上海話箇兩種接近个吳語方言爲基礎，兼考北部吳語諸方言音韻特徵个混合腔口。蘇滬混合腔个音系與字音經過仔審音與語音規範哉。蘇滬混合腔屬於吳語自然方言个規範化變體。</p>
+<section class="phon-sec"><h3>聲母27隻</h3><div class="phon-scroll"><table class="phon-table phon-grid"><tbody><tr><td>p[p]</td><td>ph[pʰ]</td><td>b[b]</td><td>m[m]</td><td>f[f]</td><td>v[v]</td></tr><tr><td>t[t]</td><td>th[tʰ]</td><td>d[d]</td><td>n[n]</td><td>gn[ɲ]</td><td>l[l]</td></tr><tr><td>k[k]</td><td>kh[kʰ]</td><td>g[ɡ]</td><td>ng[ŋ]</td><td>h[h]</td><td>gh[ɦ]</td></tr><tr><td>ts[ts]</td><td>tsh[tsʰ]</td><td>s[s]</td><td>z[z]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>ci[tɕ]</td><td>chi[tɕʰ]</td><td>ji[dʑ]</td><td>shi[ɕ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>零聲母</td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td><td class="phon-blank"></td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>韻母48隻</h3><div class="phon-scroll"><table class="phon-table phon-grid"><tbody><tr><td>a[ɑ]</td><td>ua[uɑ]</td><td>ia[iɑ]</td><td class="phon-blank"></td></tr><tr><td>o[o̝]</td><td>io[io̝]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>y[ɿ]</td><td>yu[ʮ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>i[iᶽ]</td><td>u[uᵝ~əuᵝ]¹</td><td>iu[y]</td><td class="phon-blank"></td></tr><tr><td>ie[i]</td><td>e[e̞]</td><td>ue[ue̞]</td><td class="phon-blank"></td></tr><tr><td>au[ɔ]</td><td>iau[iɔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>eu[ɤɯ]</td><td>ieu[iɤɯ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>oe[ø]</td><td>uoe[uø]</td><td>ioe[iø]</td><td class="phon-blank"></td></tr><tr><td>an[ã]</td><td>uan[uã]</td><td>ian[iã]</td><td class="phon-blank"></td></tr><tr><td>aon[ɑ̃]</td><td>uaon[uɑ̃]</td><td>iaon[iɑ̃]</td><td class="phon-blank"></td></tr><tr><td>on[oŋ]</td><td>ion[ioŋ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>en[ən]</td><td>uen[uən]</td><td>in[iɲ]</td><td>iun[yɲ]</td></tr><tr><td>aeq[aʔ]</td><td>uaeq[uaʔ]</td><td>iaeq[iaʔ]</td><td>iuaeq[yaʔ]</td></tr><tr><td>aq[ɑʔ]</td><td>iaq[iɑʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>eq[əʔ]</td><td>ueq[uəʔ]</td><td>iq[iɪʔ~ieʔ]²</td><td>iuq[yeʔ]</td></tr><tr><td>oq[oʔ]</td><td>ioq[ioʔ]</td><td class="phon-blank"></td><td class="phon-blank"></td></tr><tr><td>er[əl]</td><td>n[n̩]</td><td>m[m̩]</td><td>ng[ŋ̩]</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>聲調</h3><div class="phon-scroll"><table class="phon-table phon-tone"><tbody><tr><td>陰平1</td><td>ā</td><td>44</td></tr><tr><td>陽平2</td><td>ngá</td><td>223</td></tr><tr><td>陰上3</td><td>à</td><td>51</td></tr><tr><td>陰去5</td><td>ǎ</td><td>523</td></tr><tr><td>陽上去6</td><td>ngâ</td><td>231</td></tr><tr><td>陰入7</td><td>aq</td><td>43</td></tr><tr><td>陽入8</td><td>ngaq</td><td>23</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>變調規則及調類（以下爲蘇式變調，亦相容滬式變調）</h3><p class="phon-desc">調類名數字表前字調，備註「前」表適用前字範圍，「後」表適用後字範圍</p><div class="phon-scroll"><table class="phon-table phon-sandhi"><tbody><tr><td>1X</td><td>55-21</td><td>aba</td><td>前1部分5少部分3用</td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>前2部分6用</td></tr><tr><td>3X</td><td>52-21</td><td>àba</td><td>前僅3調「九」等特定字用</td></tr><tr><td>5X</td><td>41-34</td><td>ǎba</td><td>前部分5大部分3用</td></tr><tr><td>6X</td><td>24-21</td><td>ngâba</td><td>前部分6用</td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>前7後12部分356用</td></tr><tr><td>7XB</td><td>55-52</td><td>aqbà</td><td>前7後大部分356用</td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>前7後78用</td></tr><tr><td>7XD</td><td>55-412</td><td>aqpǎ</td><td>前7後个別5用</td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>前8後大部分12356用</td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>前8後大部分78用</td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpǎ</td><td>前8後个別5用</td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>前僅8調「箇」等特定字用</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>聲調符號標記法</h3><div class="phon-scroll"><table class="phon-table phon-diac"><tbody><tr><td>1X</td><td>55-21</td><td>aba</td><td>弗標</td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>弗標</td></tr><tr><td>3X</td><td>52-21</td><td>àba</td><td>第一隻音節主母音標降調</td></tr><tr><td>5X</td><td>41-34</td><td>ǎba</td><td>第一隻音節主母音標降升調</td></tr><tr><td>6X</td><td>24-21</td><td>ngâba</td><td>第一隻音節主母音標升降調</td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>弗標</td></tr><tr><td>7XB</td><td>55-52</td><td>aqbà</td><td>第二隻音節主母音標降調</td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>弗標</td></tr><tr><td>7XD</td><td>55-412</td><td>aqpǎ</td><td>第二隻音節主母音標降升調</td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>弗標</td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>弗標</td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpǎ</td><td>第二隻音節主母音標降升調</td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>弗標</td></tr></tbody></table></div></section>
+<section class="phon-sec"><h3>拼音文示例</h3><p class="phon-para">‘Wengheqchiaon’ inyi keq senyunbu ciyu lâupha Zaonheghegho yû tsonpha Soutseughegho, sendiau yû piědiau ciyu tsonpha Soutseughegho bîn cieyon tsonpha Zaonheghegho piěthi, jiûthi zyin ciyu Zaonhegho, Soutseugho bîn kenciu yunsyu ciǎute zyin, ieusie zeqtshiu baqdoq. Donzen těyu sianciauyu Wugniu jitha faonye, Sou, Wûgniu gondon keq tshǎonsin ze thiqzyutheq, bîn ì poqbù Wugniu keq tsyǜlieu doqin tshiǰde tsyu.</p></section>
+<section class="phon-sec"><h3>聲調簡化標記法³</h3><div class="phon-scroll"><table class="phon-table phon-simp"><tbody><tr><td>1X</td><td>55-21</td><td>'aba</td><td>音節前標小撇</td></tr><tr><td>2X</td><td>22-44</td><td>ngaba</td><td>弗標</td></tr><tr><td>3X</td><td>52-21</td><td>aba</td><td>弗標</td></tr><tr><td>5X</td><td>41-34</td><td>aba</td><td>弗標</td></tr><tr><td>6X</td><td>24-21</td><td>ngaba</td><td>弗標</td></tr><tr><td>7XA</td><td>55-34</td><td>aqba</td><td>弗標</td></tr><tr><td>7XB</td><td>55-52</td><td>aqba</td><td>弗標</td></tr><tr><td>7XC</td><td>55-55</td><td>aqbaq</td><td>弗標</td></tr><tr><td>7XD</td><td>55-412</td><td>aqpa</td><td>弗標</td></tr><tr><td>8XA</td><td>23-52</td><td>ngaqba</td><td>弗標</td></tr><tr><td>8XB</td><td>23-55</td><td>ngaqbaq</td><td>弗標</td></tr><tr><td>8XD</td><td>23-412</td><td>ngaqpa</td><td>弗標</td></tr><tr><td>8XC</td><td>23-44</td><td>geqba</td><td>弗標</td></tr></tbody></table></div><p class="phon-para">當聲母m n l gn搭配除1聲（陰平）外个陰聲調辰，記作m' n' l' gn'，如：美好（me3hau3-5x）爲m'ehau；當聲母m n l gn搭配1聲（陰平）辰，記作'm 'n 'l 'gn，如：蠻好（me1hau3-1x）爲'mehau，拉la1爲'la。er6爲er，er1爲'er。</p><p class="phon-para">「混合腔」音系个聲韻部基於老派上海閒話與中派蘇州閒話，聲調與變調基於中派蘇州閒話並相容中派上海閒話變體，具體字音基於上海話、蘇州話並根據韻書校對字音，優先擇取白讀。同辰相較於吳語其他方言，蘇、滬語共同个創新儕剔除脫，並以北部吳語个主流讀音取代之⁴。</p></section>
+<section class="phon-sec"><h3>注釋：</h3><div class="phon-scroll"><table class="phon-table phon-notes"><tbody><tr><td>1.</td><td>具體爲pu、phu、bu、mu、fu、vu、u[wu讀/uᵝ]，其餘情況讀[əuᵝ]。讀[əuᵝ]个辰光好拼寫成功ou。</td></tr><tr><td>2.</td><td>具體爲ciq、chiq、jiq、shiq、iq/yiq、gniq讀[ieʔ]，其餘情況讀[iɪʔ]。</td></tr><tr><td>3.</td><td>該方案好完美、精確介標記滬式變調，但蘇式變調部分情況（如3x/5x、2x/6x）區分弗了。箇種情況見著末要自家判斷調類。該方案个本意是用於大段个吳語拼音文、喊吳語文輸入搭書寫更加便當快速。</td></tr><tr><td>4.</td><td>具體爲au[ɔ]、iau[iɔ]、eu[ɤ]、ieu[iɤ]從滬、i讀[iᶽ]、iu讀[y]、ie讀[i]與iq近韻（弗同人口音有別感受亦不同），其餘聲韻調從蘇，滬蘇弗同字音參考吳語主流方言判斷取捨（如「流」讀如lieu2而非蘇音leu2即蘇音中併入eu之滬音ieu韻字皆爲ieu，如「歲」讀如se5而非滬音soe5即吳語主流爲類e韻從蘇讀e），部分蘇滬特色音改從吳語主流；辭彙包容南北吳並容許大量方言詞彙；語法在北吳基礎上向參考南吳大幅還原傳統吳語語法、減少官話影響等。</td></tr></tbody></table></div></section>
+</div>
 </div>
 </div>
 </div>
