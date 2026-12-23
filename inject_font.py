@@ -55,42 +55,59 @@ def font_face_css():
     return "\n".join(out)
 
 
+def _has_theme_vars(s):
+    """M3 版模板已把 --wk/--ui/--ipa/--mono 寫在 :root（多行、帶縮進），
+    這時只更新 @font-face：不再注入舊版 VARS，也不動字體棧替換，避免重複 :root
+    與 `--ipa:...var(--ipa)` 自引用。"""
+    return ('--wk:"LXGW WenKai"' in s and '--ui:"LXGW WenKai"' in s
+            and '--ipa:"LXGW WenKai"' in s and '--mono:"LXGW WenKai"' in s)
+
+
 def inject(path):
     s = open(path, encoding="utf-8").read()
     orig = s
+    themed = _has_theme_vars(s)
 
-        # 1) 拆掉先前注入過的區塊（讓腳本可重複執行）
-    #    ⚠️ 舊版只刪 `:root{` 與 `--wk:` 那一行，剩下 --ui/--ipa/--mono 三行留在原處，
-    #    累積成**遊離在 :root 之外**的聲明垃圾，會讓 CSS 解析器把下一條規則
-    #    （`* { box-sizing: border-box }`）一起吞掉——那條重置就從來沒生效過。
-    #    現在一次刪整個 :root 區塊，外加任何漏在外面的孤立變數行。
+    # 1) 拆掉先前注入過的 @font-face（讓腳本可重複執行）
     s = re.sub(r"@font-face\{font-family:\"LXGW WenKai\";[^\n]*\}\n?", "", s)
-    s = re.sub(r":root\{\n--wk:\"LXGW WenKai\"[^\n]*\n--ui:[^\n]*\n--ipa:[^\n]*\n--mono:[^\n]*\}\n?",
-               "", s)
-    # 清掉漏在 :root 外的孤立行（變數主體或殘留的右大括號）
-    s = re.sub(r"^--(?:ui|ipa|mono|wk):\"LXGW WenKai\".*\n", "", s, flags=re.M)
-    s = re.sub(r"^[ \t]*\}\n(?=[ \t]*\n?--)", "", s, flags=re.M)
-    # 收尾：連續多個空行壓成兩個（注入點原本就有空行）
-    s = re.sub(r"\n{3,}", "\n\n", s)
 
-    # 2) 字體棧換成變數
-    for a, b in STACK_MAP:
-        s = s.replace(a, b)
+    if themed:
+        # M3 版模板：:root 變數與字體棧已手寫在模板中，只更新 @font-face
+        assert s.count("<style>") == 1, path
+        s = s.replace("<style>", "<style>\n" + font_face_css(), 1)
+    else:
+        # 舊版模板：除了 @font-face，還要清舊版注入的 :root 區塊、替換字體棧、注入變數
+        #    ⚠️ 舊版只刪 `:root{` 與 `--wk:` 那一行，剩下 --ui/--ipa/--mono 三行留在原處，
+        #    累積成**遊離在 :root 之外**的聲明垃圾，會讓 CSS 解析器把下一條規則
+        #    （`* { box-sizing: border-box }`）一起吞掉——那條重置就從來沒生效過。
+        #    現在一次刪整個 :root 區塊，外加任何漏在外面的孤立變數行。
+        s = re.sub(r":root\{\n--wk:\"LXGW WenKai\"[^\n]*\n--ui:[^\n]*\n--ipa:[^\n]*\n--mono:[^\n]*\}\n?",
+                   "", s)
+        # 清掉漏在 :root 外的孤立行（變數主體或殘留的右大括號）
+        s = re.sub(r"^--(?:ui|ipa|mono|wk):\"LXGW WenKai\".*\n", "", s, flags=re.M)
+        s = re.sub(r"^[ \t]*\}\n(?=[ \t]*\n?--)", "", s, flags=re.M)
+        # 收尾：連續多個空行壓成兩個（注入點原本就有空行）
+        s = re.sub(r"\n{3,}", "\n\n", s)
 
-    # 3) 在 <style> 後插 @font-face + 變數
-    assert "<style>" in s, path
-    s = s.replace("<style>", "<style>\n" + font_face_css() + "\n" + VARS, 1)
+        # 2) 字體棧換成變數
+        for a, b in STACK_MAP:
+            s = s.replace(a, b)
 
-    # 4) .gender-hanzi 的 fallback 也要換（它原本直接寫死襯線栈）
-    s = s.replace('var(--ui-font, "Noto Serif TC", "Source Han Serif TC", "SimSun", serif)',
-                  'var(--wk)')
+        # 3) 在 <style> 後插 @font-face + 變數
+        assert "<style>" in s, path
+        s = s.replace("<style>", "<style>\n" + font_face_css() + "\n" + VARS, 1)
+
+        # 4) .gender-hanzi 的 fallback 也要換（它原本直接寫死襯線栈）
+        s = s.replace('var(--ui-font, "Noto Serif TC", "Source Han Serif TC", "SimSun", serif)',
+                      'var(--wk)')
 
     if s == orig:
         print("  ! %s 沒有變化" % os.path.basename(path))
         return False
     open(path, "w", encoding="utf-8").write(s)
     n = s.count("@font-face")
-    print("  ✓ %-20s @font-face %d 處" % (os.path.basename(path), n))
+    print("  ✓ %-20s @font-face %d 處%s"
+          % (os.path.basename(path), n, "（M3 模板：只更新 @font-face）" if themed else ""))
     return True
 
 
