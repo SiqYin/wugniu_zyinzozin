@@ -1,5 +1,5 @@
 {
- "version": "1530h",
+ "version": "1530i",
  "faces": [
   {
    "file": "zy-ui.woff2",
@@ -1630,10 +1630,9 @@
     "U+5EB2",
     "U+5EB5-5EB9",
     "U+5EBE",
-    "U+5EC1-5EC2",
+    "U+5EC0-5EC2",
     "U+5EC4-5EC6",
-    "U+5EC8-5ECA",
-    "U+5ECC",
+    "U+5EC8-5ECC",
     "U+5ED0-5ED3",
     "U+5ED5-5ED6",
     "U+5ED9-5EDB",
@@ -5778,8 +5777,7 @@
     "U+5EAA",
     "U+5EAE",
     "U+5EB3",
-    "U+5EBF-5EC0",
-    "U+5ECB",
+    "U+5EBF",
     "U+5ED7",
     "U+5EE7-5EE8",
     "U+5EEA",
