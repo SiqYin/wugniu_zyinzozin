@@ -864,6 +864,7 @@ footer a:hover{text-decoration:underline;}
   letter-spacing:.03em;
 }
 .cihui-read{color:var(--md-primary);margin:8px 0 4px;font-weight:700;}
+.cihui-variants{font-size:.86rem;color:var(--md-on-surface-variant,#666);margin:4px 0 2px;line-height:1.6;}
 .cihui-def{margin:4px 0 0;line-height:1.85;color:var(--md-on-surface);}
 .cihui-hit{
   color:var(--md-on-error-container);
@@ -1130,7 +1131,7 @@ footer a:hover{text-decoration:underline;}
 <div class="footer-inner">
 <div class="footer-card">
 <p id="hitCounter" style="display:none;"></p>
-<p id="footerData">數據來源：蘇滬混合腔（<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>）、<a href="#" onclick="showSourceInfo('qingmo'); return false;">清末蘇州話</a>、<a href="#" onclick="showSourceInfo('shanghai'); return false;">上海話</a>、<a href="#" onclick="showSourceInfo('suzhou'); return false;">蘇州話</a>、<a href="#" onclick="showSourceInfo('pingtan'); return false;">蘇州評彈音韻</a>、雪螢吳語常用詞彙（蘇州閒話）</p>
+<p id="footerData">數據來源：蘇滬混合腔（<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>）、<a href="#" onclick="showSourceInfo('qingmo'); return false;">清末蘇州話</a>、<a href="#" onclick="showSourceInfo('shanghai'); return false;">上海話</a>、<a href="#" onclick="showSourceInfo('suzhou'); return false;">蘇州話</a>、<a href="#" onclick="showSourceInfo('pingtan'); return false;">蘇州評彈音韻</a>、<a href="https://github.com/SiqYin/siqyin-wu-chinese" target="_blank" rel="noopener">雪螢吳語正字草案</a></p>
 <p id="footerInput" style="text-align:center;"><a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">吳語蘇滬混合腔輸入法請撳此鏈接</a></p>
 </div>
 </div>
@@ -1437,10 +1438,10 @@ function cihuiWordHits(query) {
       if (cihuiTermMatches(term, query)) { termMatched = true; break; }
     }
     if (termMatched) {
-      const key = JSON.stringify([record.terms, record.readings, record.tone]);
+      const key = JSON.stringify([record.primary || record.terms, record.secondary || '', record.variants || [], record.readings, record.tone]);
       let group = grouped.get(key);
       if (!group) {
-        group = { id: record.id, terms: record.terms, readings: record.readings, tone: record.tone, definitions: [] };
+        group = { id: record.id, primary: record.primary || '', secondary: record.secondary || '', variants: Array.isArray(record.variants) ? record.variants : [], terms: record.terms, readings: record.readings, tone: record.tone, definitions: [] };
         grouped.set(key, group);
       }
       if (record.definition && group.definitions.indexOf(record.definition) === -1) {
@@ -1462,7 +1463,17 @@ function cihuiWordHits(query) {
 }
 
 function cihuiItemHtml(record, definitionHtmlList) {
-  let html = '<div class="cihui-item"><h3>' + escapeHtml(record.terms.join('／')) + '</h3>';
+  let headingText = '';
+  if (record.primary) {
+    headingText = record.secondary ? (record.primary + '／' + record.secondary) : record.primary;
+  } else {
+    headingText = record.terms.join('／');
+  }
+  let html = '<div class="cihui-item"><h3>' + escapeHtml(headingText) + '</h3>';
+  if (Array.isArray(record.variants) && record.variants.length > 0) {
+    const varLabel = currentLang === 'en' ? 'Other spellings: ' : currentLang === 'ja' ? 'その他の表記：' : '常見他寫：';
+    html += '<div class="cihui-variants">' + varLabel + escapeHtml(record.variants.join('／')) + '</div>';
+  }
   if (record.readings.length > 0 || record.tone.length > 0) {
     html += '<div class="cihui-read">' + escapeHtml(record.readings.join(' / '));
     if (record.tone.length > 0) {
@@ -1604,7 +1615,7 @@ var i18n = {
     max_8: 'Maximum 30 characters at a time.',
     cannot_identify: 'Unable to recognize the entered characters.',
     lyric_rhyme: 'Lyric Rhyme Lookup',
-    footer_data: 'Data source: common language (<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>), <a href="#" onclick="showSourceInfo(\'qingmo\'); return false;">Late Qing Suzhounese</a>, <a href="#" onclick="showSourceInfo(\'shanghai\'); return false;">Shanghainese</a>, <a href="#" onclick="showSourceInfo(\'suzhou\'); return false;">Suzhounese</a>, <a href="#" onclick="showSourceInfo(\'pingtan\'); return false;">pingtan phonology</a>, Siqyin Common Wu Vocabulary (Suzhounese)',
+    footer_data: 'Data source: common language (<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>), <a href="#" onclick="showSourceInfo(\'qingmo\'); return false;">Late Qing Suzhounese</a>, <a href="#" onclick="showSourceInfo(\'shanghai\'); return false;">Shanghainese</a>, <a href="#" onclick="showSourceInfo(\'suzhou\'); return false;">Suzhounese</a>, <a href="#" onclick="showSourceInfo(\'pingtan\'); return false;">pingtan phonology</a>, <a href="https://github.com/SiqYin/siqyin-wu-chinese" target="_blank" rel="noopener">SiqYin Draft Wu Orthography</a>',
     footer_input: 'Wu romanization IME (click to download)',
     yuntu_lookup: 'Wu Common Language Rhyme Chart Lookup',
     tsoewoe: 'Wu Language Romanizer',
@@ -1631,7 +1642,7 @@ var i18n = {
     max_8: '\u6700\u592730\u6587\u5b57\u307e\u3067\u540c\u6642\u691c\u7d22\u3067\u304d\u307e\u3059\u3002',
     cannot_identify: '\u5165\u529b\u3055\u308c\u305f\u6587\u5b57\u3092\u8b58\u5225\u3067\u304d\u307e\u305b\u3093\u3002',
     lyric_rhyme: '\u6b4c\u8a5e\u62bc\u97fb\u691c\u7d22',
-    footer_data: '\u30c7\u30fc\u30bf\u51fa\u5178\uff1a\u5171\u901a\u8a9e\uff08<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>\uff09\u3001<a href="#" onclick="showSourceInfo(\'qingmo\'); return false;">\u6e05\u4ee3\u672b\u671f\u30ce\u8607\u5dde\u8a9e</a>\u3001<a href="#" onclick="showSourceInfo(\'shanghai\'); return false;">\u4e0a\u6d77\u8a9e</a>\u3001<a href="#" onclick="showSourceInfo(\'suzhou\'); return false;">\u8607\u5dde\u8a9e</a>\u3001<a href="#" onclick="showSourceInfo(\'pingtan\'); return false;">\u8607\u5dde\u8a55\u5f3e\u97f3\u97fb</a>\u3001\u96ea\u86cd\u5449\u8d8a\u8a9e\u5e38\u7528\u8a9e\u5f59\uff08\u8607\u5dde\u8a9e\uff09',
+    footer_data: '\u30c7\u30fc\u30bf\u51fa\u5178\uff1a\u5171\u901a\u8a9e\uff08<a href="https://github.com/SiqYin/wugniu_suwu" target="_blank">Rime wugniu_suwu</a>\uff09\u3001<a href="#" onclick="showSourceInfo(\'qingmo\'); return false;">\u6e05\u4ee3\u672b\u671f\u30ce\u8607\u5dde\u8a9e</a>\u3001<a href="#" onclick="showSourceInfo(\'shanghai\'); return false;">\u4e0a\u6d77\u8a9e</a>\u3001<a href="#" onclick="showSourceInfo(\'suzhou\'); return false;">\u8607\u5dde\u8a9e</a>\u3001<a href="#" onclick="showSourceInfo(\'pingtan\'); return false;">\u8607\u5dde\u8a55\u5f3e\u97f3\u97fb</a>\u3001<a href="https://github.com/SiqYin/siqyin-wu-chinese" target="_blank" rel="noopener">\u96ea\u87a2\u5449\u8a9e\u6b63\u5b57\u8349\u6848</a>',
     footer_input: '\u5449\u8d8a\u8a9e\u30ed\u30fc\u30de\u5b57\u5165\u529b\uff08\u30ea\u30f3\u30af\u5148\u3067\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\uff09',
     yuntu_lookup: '\u5171\u901a\u8a9e\u97fb\u56f3\u691c\u7d22',
     tsoewoe: '\u5449\u8d8a\u8a9e\u30ed\u30fc\u30de\u5b57\u5909\u63db\u5668',
